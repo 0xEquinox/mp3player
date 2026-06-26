@@ -1,0 +1,43 @@
+ESP32-S3-DevKitC-1 (N16R8) — full connection map
+PCM5102A DAC (I2S):
+
+BCK → GPIO 5
+LCK / LRCLK → GPIO 6
+DIN → GPIO 7
+SCK → GND (tied low, internal clock)
+VIN → 3V3
+GND → GND
+(XSMT pulled high on-board; FLT/DEMP/FMT default via on-board resistors)
+
+SD card reader (your friend's Adafruit-clone, SPI / FSPI bus):
+
+CLK → GPIO 12
+DO (MISO) → GPIO 13
+DI (MOSI) → GPIO 11
+CS → GPIO 10
+Power → 3V3 (the "3v" pin — not 5V, since the clone lacks the regulator)
+GND → GND
+CD → unconnected
+
+Rotary encoder:
+
+A / CLK → GPIO 1
+B / DT → GPIO 2
+SW (push) → GPIO 42
+
+
+→ 3V3
+
+
+GND → GND
+
+ST7735S 1.8" 160×128 TFT (its own SPI bus, HSPI instance):
+
+DIN / MOSI → GPIO 40
+CLK / SCLK → GPIO 41
+CS → GPIO 4
+DC → GPIO 15
+RST → GPIO 16
+BL (backlight) → 3V3 (tie high now; make it a PWM-capable GPIO later for dimming)
+VCC → 3V3
+GND → GND
